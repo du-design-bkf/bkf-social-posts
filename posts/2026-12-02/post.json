@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-02",
+  "timezone": "America/Sao_Paulo",
+  "images": [
+    "01-capa.png",
+    "02-por-que-importa.png",
+    "03-dado.png",
+    "04-solucao-bkf.png",
+    "05-cta.png"
+  ],
+  "captionFile": "caption.txt",
+  "channels": {
+    "instagram": true,
+    "facebook": true
+  },
+  "note": "Tendencia ESG, card DevOps 13142. LinkedIn PT e manual."
+}

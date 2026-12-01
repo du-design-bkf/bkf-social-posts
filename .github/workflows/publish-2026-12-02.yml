@@ -1,0 +1,40 @@
+name: Publicar post 2026-12-02
+
+on:
+  schedule:
+    # 13:00 UTC = 10:00 em Sao Paulo (UTC-3), so em 2 de dezembro.
+    # O GitHub pode atrasar jobs agendados em alguns minutos.
+    - cron: '0 13 2 12 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Validar sem publicar'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Trava de aprovacao: o disparo agendado so publica se a variavel
+    # APPROVED_2026_12_02 do repositorio for "yes" (o Eduardo define na hora de liberar).
+    if: github.event_name != 'schedule' || vars.APPROVED_2026_12_02 == 'yes'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publicar
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY" = "true" ]; then
+            node scripts/publish.mjs posts/2026-12-02 --dry-run
+          else
+            node scripts/publish.mjs posts/2026-12-02
+          fi
