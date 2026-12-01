@@ -16,3 +16,10 @@ O disparo agendado só publica se a variável de repositório `APPROVED_2026_12_
 
 ## Teste sem publicar
 Actions > "Publicar post 2026-12-02" > Run workflow com `dry_run` marcado.
+
+## Preparar os segredos da Meta
+Depois de criar o app e gerar o token no Graph API Explorer, guardar o token e o segredo do app no Keychain e rodar:
+```
+scripts/meta-setup.sh <APP_ID> "<nome da Pagina>"
+```
+O script troca o token por um de longa duracao, pega o token da Pagina e grava os 3 segredos no GitHub sem imprimir nenhum.
