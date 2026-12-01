@@ -1,5 +1,7 @@
 # bkf-social-posts
 
+> **Estado (01/12/2026): pausado.** Falta acesso à conta que administra a Página e o Instagram da Bike Fácil para criar o app da Meta. Plano de retomada no vault da Bike Fácil (`automacao-publicacao-posts`). Sem segredos configurados, o disparo agendado não publica nada.
+
 Imagens e script de publicação automática dos posts de feed da Bike Fácil (Instagram e Facebook, Graph API da Meta). Repositório **público** de propósito: a Meta busca as imagens por URL pública. Não colocar aqui nada confidencial nem token.
 
 ## Estrutura
